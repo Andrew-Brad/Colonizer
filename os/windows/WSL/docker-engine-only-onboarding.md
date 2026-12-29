@@ -117,7 +117,28 @@ EOF
 sudo systemctl restart docker
 ```
 
-## 7. Quick troubleshooting
+## 7. Let Windows-side Testcontainers reach the engine
+
+Tools that speak the Docker API from a Windows process — Testcontainers under a Windows `dotnet test` —
+cannot see this engine's unix socket. This machine gives dockerd a mutual-TLS listener on
+`127.0.0.1:2376`, reachable from Windows because `wslconfig` sets `networkingMode=mirrored`.
+
+The recipe lives in one place: [brief-dot-net `docs/docker-in-wsl.md`](../../../../brief-dot-net/docs/docker-in-wsl.md).
+Follow it with the homelab CA, already the trust root for the homelab cluster:
+
+```bash
+CA_CRT=/mnt/c/Users/Andrew/SynologyDrive/Homelab/ssl_certs/andrews_homelab_root_CA.crt
+CA_KEY=/mnt/c/Users/Andrew/SynologyDrive/Homelab/ssl_certs/andrews_homelab_CA.key
+```
+
+Installed 2026-09-13: `/etc/docker/tls/`, the drop-in `/etc/systemd/system/docker.service.d/tls-loopback.conf`,
+`%USERPROFILE%\.docker\wsl-tls\`, and `%USERPROFILE%\.testcontainers.properties`.
+**Certificates expire 2029-09-13** — renew by repeating the recipe.
+
+Restarting Docker stops containers that have no restart policy, including the `ac-*` AzerothCore
+stack. Start `ac-database` first, then `ac-authserver` and `ac-worldserver`.
+
+## 8. Quick troubleshooting
 
 - If `Cannot connect to the Docker daemon`:
   - `sudo systemctl status docker`
@@ -127,7 +148,7 @@ sudo systemctl restart docker
 - If startup shell errors appear after copying dotfiles from Windows:
   - run `sed -i 's/\r$//' ~/.bashrc ~/.bash_aliases`
 
-## 8. References
+## 9. References
 
 - Docker Engine on Ubuntu: https://docs.docker.com/engine/install/ubuntu/
 - Docker Linux post-install: https://docs.docker.com/engine/install/linux-postinstall/

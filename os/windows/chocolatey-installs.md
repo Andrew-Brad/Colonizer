@@ -39,13 +39,13 @@ choco install deluge -y
 
 Note that we no longer install dotnetsdk from here, it is managed by `dotnetup`.
 Python is also not installed from here: use the winget machine-scope install + `uv` in the [README](README.md#dev-tools). (pip ships with Python.)
+Node is not installed from here either: it is managed by nvm-windows from winget, per the [README](README.md#dev-tools). Choco's `nvm.portable` is stuck at 1.1.9, which cannot install Node 26+.
 
 choco install vscode azure-cli git.install -y
 choco install vcredist2012 -y
 choco install sourcetree -y
 choco install dbeaver -y
 choco install fiddler -y
-choco install nodejs -y
 choco install terraform -y
 choco install 7zip.install -y
 choco install winrar -y

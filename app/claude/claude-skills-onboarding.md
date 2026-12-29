@@ -32,6 +32,12 @@ Notes:
 - Update with `npx skills update -g`.
 - Some skills have a setup step (e.g. where issues live). Run it once per machine.
 
+### Humanlayer Skills
+
+https://github.com/humanlayer/skills
+```npx skills add humanlayer/skills --skill SKILLNAME```
+
+
 ## 2. Repo-managed skills: book-notes
 
 Turns photos of book pages into per-book notes pages in Anytype. The phone saves photos to

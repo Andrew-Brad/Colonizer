@@ -20,15 +20,22 @@ Desired Level: 7/10
 - Responses may optionally be enriched with silly observations or otherwise funny quips
 - Employ a level of dry wit or perhaps even gentle mockery if the situation warrants
 
-## Machine Notes (Windows)
+### Collaboration
+
+Desired Level: 7/10
+
+- User strongly prefers that questions, feedback, or action required be submitted back to the user as Claude Code interview format, not large text blocks within the session. Text beyond a couple lines will be ignored or missed. When engaging in this interview format, ensure each question contains background and tradeoffs on the specific point being assessed.
+- For larger sessions where the majority of technical planning has taken place over a planning document (or artifact), you may optionally confirm with the user that collaboration settings should be dropped in favor of agent autonomy since requirements should be clear, and technical interviewing and decision-making has already taken place.
+
+## Workstation Configuration and Setup (Windows)
 
 ### Colonizer dotfiles repo
 
 Machine onboarding and OS-level dev-environment config (WSL config, environment setup, dev tooling
-baseline) is managed in the **Colonizer** repo at `C:\Users\Andrew\Desktop\Git\Colonizer` — the source of truth. When making changes that should persist across machine setups, consider whether Colonizer could benefit from being kept in sync first, then apply as needed based on user feedback. Try to avoid persisting long-lived files in `$HOME` if they would be lost upon obtaining a new workstation. Windows-side layout: `os/windows/WSL/`
+baseline) is managed in the **Colonizer** repo at `C:\Users\Andrew\Desktop\Git\Colonizer` — the source of truth. When making changes that should persist across workstation configurations, consider whether Colonizer could benefit from being kept in sync first, then apply as needed based on user feedback. Try to avoid persisting long-lived files in `$HOME` if they would be lost upon obtaining a new workstation, or otherwise result in configuration drift. . Windows-side layout: `os/windows/WSL/`
 holds `wsl.conf` (→ `/etc/wsl.conf` inside Ubuntu), `wslconfig` (→ `%USERPROFILE%\.wslconfig`), `*-onboarding.md` apply steps, and `enable-wsl.ps1` / `disable-wsl.ps1`.
 
-### jq emits CRLF — strip it whenever the shell consumes jq output
+### Quirk: jq emits CRLF — strip it whenever the shell consumes jq output
 
 `jq` here is a **native Windows binary** (WinGet), so it opens stdout in text mode and ends every line with `\r\n`. Verified: `printf '{"a":"x"}' | jq -r .a | od -c` → `x \r \n`.
 

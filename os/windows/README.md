@@ -28,6 +28,18 @@ It's cleaner to install python globally for the machine and get it in your PATH.
 
 `winget install -e --id Python.Python.3.12 --scope machine` (or latest version as needed)
 
+### Node (via nvm-windows)
+
+Node versions are managed by nvm-windows from winget. Not choco: its `nvm.portable` is frozen at 1.1.9, which reports Node 26+ as "not yet released". From an elevated terminal:
+
+```pwsh
+winget install -e --id CoreyButler.NVMforWindows
+nvm install 26.13.1   # current Active LTS, or the version the project's CI pins
+nvm use 26.13.1
+```
+
+Match the Node major that the project's CI `setup-node` and Dockerfile use. `@types/node` must not get ahead of the runtime you build on. If an old choco `nvm.portable` is present, `choco uninstall nvm.portable -y` it first.
+
 ## WSL
 
 Open terminal as Admin:

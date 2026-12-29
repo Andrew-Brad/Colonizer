@@ -48,11 +48,11 @@ if (Get-Module -ListAvailable PSReadLine) {
 
 # Maintenance nag: one yellow line at shell start naming overdue tasks. `maint` prompts y/N per
 # overdue task, runs it, and stamps it. Declining doesn't stamp, so it nags again next shell.
-$MaintDays = 5
+$MaintDays = 14
 $Maint = [ordered]@{
   'dotnetup self'   = { dotnetup self update }    # first: self-update locks other dotnetup commands
   'dotnetup update' = { dotnetup update }         # tracked SDKs + runtimes
-  'winget'          = { winget upgrade --all }
+#  'winget'          = { winget upgrade --all }
   'choco'           = { sudo choco upgrade all -y }   # UAC prompt; choco owns vscode/git/azure-cli/etc.
   'npm -g'          = { npm update -g }
   'docker prune'    = { wsl docker system prune -f }
