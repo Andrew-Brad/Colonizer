@@ -29,6 +29,10 @@ Desired Level: 7/10
 
 ## Workstation Configuration and Setup (Windows)
 
+### Docker
+
+Docker is installed only in the `wsl` instance on this machine. `docker` cli will not work in shells on the windows host. `wsl docker` will work just fine, and the docker engine is installed within wsl for full docker capability.
+
 ### Colonizer dotfiles repo
 
 Machine onboarding and OS-level dev-environment config (WSL config, environment setup, dev tooling
